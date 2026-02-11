@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Will You Be My Paw In Valentine's? 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Fade-in Animation for Page Load */
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slow Cinematic Zoom Effect */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Times New Roman", serif;
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ffb6c1; /* Fallback Pink */
+        }
+
+        /* Cinematic Background Layer */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 105, 180, 0.4), rgba(255, 182, 193, 0.4)), 
+                        url("Paw BG.jpg") no-repeat center center/cover;
+            z-index: -2;
+            animation: slowZoom 20s ease-in-out infinite;
+        }
+
+ 
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.15); 
+            border-radius: 30px;
+            backdrop-filter: blur(15px); /* Extra blur on the card itself */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: fadeInPage 2s ease-out forwards;
+            margin: 20px;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-weight: normal;
+            font-style: italic;
+            margin-top: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .message {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-top: 25px;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.4);
+        }
+
+        #countdown {
+            font-weight: bold;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 70px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: "Times New Roman", serif;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: #ffffff;
+            color: #ff4e88;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 10px 25px rgba(255, 78, 136, 0.4);
+        }
+
+        #noBtn {
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+
+        .explode-heart {
+            position: fixed;
+            font-size: 35px;
+            pointer-events: none;
+            z-index: 100;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1) translate(0,0); opacity: 1; }
+            100% { transform: scale(2) translate(var(--x), var(--y)); opacity: 0; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            .message { font-size: 18px; }
+            .container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="blur-overlay"></div>
+
+<audio id="romanticMusic" loop>
+    <source src="Tingin.mp3" type="audio/mpeg">
+    </audio>
+
+<div class="container">
+    <h1>Happy Valentine's Day 💖</h1>
+    <h2>Enricher Shan D. Capiroso </h2>
+    <h3>To My Everything and My Paw ❤️<h3>
+
+    <div class="message">
+        Out of all the possible choices in this world,<br>
+        my heart keeps choosing YOU.<br><br>
+        This February 14, I don’t just want a date…<br>
+        I want it with you. 💕
+    </div>
+
+    <div id="countdown">Loading...</div>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">YES 💘</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">NO 😜</button>
+    </div>
+</div>
+
+<script>
+    // AUTO-PLAY MUSIC ON FIRST CLICK
+    document.body.addEventListener('click', function() {
+        const audio = document.getElementById('romanticMusic');
+        audio.play();
+    }, { once: true });
+
+    // COUNTDOWN LOGIC
+    const valentineDate = new Date("Feb 14, 2026 00:00:00").getTime();
+    const updateCountdown = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = valentineDate - now;
+        if (distance < 0) {
+            clearInterval(updateCountdown);
+            document.getElementById("countdown").innerHTML = "The day is here! 💖";
+            return;
+        }
+        const d = Math.floor(distance / (86400000));
+        const h = Math.floor((distance % 86400000) / 3600000);
+        const m = Math.floor((distance % 3600000) / 60000);
+        const s = Math.floor((distance % 60000) / 1000);
+        document.getElementById("countdown").innerHTML = `⏳ ${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+
+    // YES ACTIONS
+    function sayYes() {
+        alert("YAYYY ❤️ February 14 is officially OUR day, Enricher 💕");
+        for (let i = 0; i < 50; i++) {
+            let heart = document.createElement("div");
+            heart.className = "explode-heart";
+            heart.innerHTML = ["💖", "❤️", "💕", "✨"][Math.floor(Math.random() * 4)];
+            heart.style.left = "50%";
+            heart.style.top = "50%";
+            heart.style.setProperty("--x", (Math.random() - 0.5) * 1000 + "px");
+            heart.style.setProperty("--y", (Math.random() - 0.5) * 1000 + "px");
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+    }
+
+    // NO BUTTON DODGE
+    function moveButton() {
+        const button = document.getElementById("noBtn");
+        const x = Math.random() * 300 - 150;
+        const y = Math.random() * 300 - 150;
+        button.style.transform = `translate(${x}px, ${y}px)`;
+    }
+</script>
+
+</body>
+</html>
